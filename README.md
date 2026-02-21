@@ -1,0 +1,118 @@
+TASKFLOW - FULL-STACK TASK MANAGEMENT SYSTEM
+==========================================
+
+Overview
+--------
+A modern, scalable web application featuring JWT authentication, a personalized dashboard, and complete task management capabilities. This project integrates a React.js frontend with a Node.js/Express backend and a MySQL database.
+
+Live Demonstration
+------------------
+URL: [Insert your Render/Live Link Here]
+GitHub: https://github.com/github13saksham/intern-task-To-do-app-
+
+Core Technology Stack
+---------------------
+FRONTEND:
+- React.js (Vite)
+- React Router v6
+- React Hook Form
+- Zod (Validation)
+- Lucide React (Icons)
+- Custom CSS Design System
+
+BACKEND:
+- Node.js & Express.js
+- Sequelize ORM
+- MySQL Database
+- JWT (JSON Web Tokens)
+- Bcrypt.js (Password Hashing)
+
+Key Features
+------------
+- SECURE AUTHENTICATION: Full register, login, and logout flow. Passwords are encrypted using 12 rounds of salt with bcrypt.
+- PROTECTED ROUTES: Dashboard and all management features are restricted to authenticated users only.
+- DYNAMIC DASHBOARD: Real-time statistics showing total, pending, in-progress, and completed tasks.
+- COMPLETE CRUD: Create, read, update, and delete tasks with custom descriptions, status, and priority levels.
+- ADVANCED FILTERING: Debounced full-text search and filtering by task status and priority.
+- MOBILE RESPONSIVE: Fully optimized for mobile, tablet, and desktop viewing with an adaptive sidebar and card-based mobile tables.
+- PROFILE MANAGEMENT: Users can update their name and securely change their account password.
+
+Project Structure
+-----------------
+web-app/
+├── backend/                  (Express API server)
+│   ├── src/
+│   │   ├── config/           (MySQL/Sequelize connection)
+│   │   ├── controllers/      (Business logic handlers)
+│   │   ├── middleware/       (JWT auth verification)
+│   │   ├── models/           (Sequelize database models)
+│   │   ├── routes/           (API route definitions)
+│   │   └── app.js            (Main entry point)
+│   └── .env.example
+│
+└── frontend/                 (React Vite application)
+    ├── src/
+    │   ├── components/       (UI and protected route wrappers)
+    │   ├── context/          (Auth global state)
+    │   ├── layouts/          (Dashboard shell with mobile responsiveness)
+    │   ├── lib/              (Axios instance with interceptors)
+    │   └── pages/            (Login, Register, Dashboard, Task Management)
+
+System Prerequisites
+--------------------
+- Node.js (v18 or higher)
+- MySQL Server
+
+Local Installation
+------------------
+
+1. CLONE THE REPOSITORY
+   git clone https://github.com/github13saksham/intern-task-To-do-app-.git
+   cd intern-task-To-do-app-
+
+2. DATABASE SETUP
+   - Create a MySQL database named 'webappdb'.
+   - Update backend/.env with your MySQL credentials.
+
+3. BACKEND INSTALLATION
+   cd backend
+   npm install
+   npm run dev
+
+4. FRONTEND INSTALLATION
+   cd ../frontend
+   npm install
+   npm run dev
+
+API Endpoints
+-------------
+AUTH:
+- POST /api/auth/register    (Public)
+- POST /api/auth/login       (Public)
+- GET  /api/auth/me          (Protected)
+
+USER:
+- GET  /api/user/profile     (Protected)
+- PUT  /api/user/profile     (Protected)
+- PUT  /api/user/change-pwd  (Protected)
+
+TASKS:
+- GET    /api/tasks          (Protected - Supports search ?q= and filters)
+- POST   /api/tasks          (Protected)
+- PUT    /api/tasks/:id      (Protected)
+- DELETE /api/tasks/:id      (Protected)
+
+Security Practices
+------------------
+- Password hashing with Bcryptjs.
+- JWT-based authorization (stored in LocalStorage with strict middleware).
+- CORS protection allowing only verified origins.
+- Input scrubbing and validation using Zod and Express-validator.
+- Request size limiting to prevent payload attacks.
+
+Scalability Considerations
+--------------------------
+- DATABASE: Ready for managed services like AWS RDS or Google Cloud SQL with read-replicas.
+- DEPLOYMENT: Dockerized setup (Dockerfile/docker-compose) for easy horizontal scaling.
+- INFRASTRUCTURE: Frontend build is static-ready for high-speed CDN delivery (Cloudflare/Cloudfront).
+- PERFORMANCE: Debounced queries and optimized database indexing on foreign keys.
